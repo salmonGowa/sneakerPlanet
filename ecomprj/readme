@@ -1,0 +1,47 @@
+# Sneaker Store - Django Project
+
+## Overview
+This is a Django-based web application where users can browse, post, and purchase sneakers. It features user authentication, a product cart, and integrated payment gateways. The application is fully responsive and offers a smooth user experience for sneaker enthusiasts.
+
+## Features
+- **User Authentication**: Users can sign up, log in, and manage their profiles.
+- **Sneaker Posting**: Logged-in users can post sneakers for sale, including details such as price and description.
+- **Shopping Cart**: Users can add items to their cart, update quantities, and remove items.
+- **Payment Integration**: The project supports multiple payment gateways including PayPal and Stripe for secure transactions.
+- **Responsive Design**: The application is fully responsive across all devices.
+- **Contact Form**: Users can send queries using a built-in contact form.
+- **Cart Summary**: A dynamic cart summary provides details about total items and total price before proceeding to checkout.
+
+## Prerequisites
+
+- **Python 
+- **Django 
+
+
+## Installation
+step 1 cd sneakerPlanet
+step 2 cd ecomprj
+## create a virtual environment
+
+python3 -m venv venv
+source venv/bin/activate  # On Windows use: venv\Scripts\activate
+
+## install dependencies
+pip install -r requirements.txt
+
+# pip install -r requirements.txt
+
+# Run Database Migrations
+python manage.py migrate
+# Create a Superuser
+python manage.py createsuperuser
+# Run the Development Server
+python manage.py runserver
+
+The application will be available at http://127.0.0.1:8000/.
+
+env code
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+.\env\Scripts\Activate.ps1 
+.\\env\bin\activate
+.\\env\bin\Activate.ps1 

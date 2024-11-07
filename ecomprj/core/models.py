@@ -130,7 +130,7 @@ class ProductImages(models.Model):
 
 class CartOrder(models.Model):
     user=models.ForeignKey(User, on_delete=models.CASCADE)
-    price=models.DecimalField(max_digits=999999999,decimal_places=2, default="1.99")
+    price=models.DecimalField(max_digits=10,decimal_places=2, default="1.99")
     paid_status=models.BooleanField(default=False)
     order_date=models.DateTimeField(auto_now_add=True)
     product_status=models.CharField(choices=STATUS_CHOICE, max_length=30, default="processing" )
@@ -147,8 +147,8 @@ class CartOrderItems(models.Model):
     item=models.CharField(max_length=200)
     image=models.CharField(max_length=200)
     qty=models.IntegerField(default=0)
-    price=models.DecimalField(max_digits=999999999,decimal_places=2, default="1.99")
-    total=models.DecimalField(max_digits=999999999,decimal_places=2, default="1.99")
+    price=models.DecimalField(max_digits=10,decimal_places=2, default="1.99")
+    total=models.DecimalField(max_digits=10,decimal_places=2, default="1.99")
     
     
     class Meta:
@@ -230,10 +230,10 @@ class Transaction(models.Model):
 
 class SneakerCleaningBooking(models.Model):
     CLEANING_SERVICES = [
-        ('deep_cleaning', 'Deep Cleaning ($20)'),
-        ('stain_removal', 'Stain Removal ($35)'),
+        ('deep_cleaning', 'Deep Cleaning ($10)'),
+        ('stain_removal', 'Stain Removal ($10)'),
         ('deodorizing', 'Deodorizing ($15)'),
-        ('waterproofing', 'Waterproofing ($40)'),
+        ('waterproofing', 'Waterproofing ($10)'),
     ]
     
     user = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -271,7 +271,7 @@ class Sneaker(models.Model):
     
 class Prtcs(models.Model):
     name = models.CharField(max_length=100)
-    price = models.DecimalField(max_digits=10, decimal_places=2)
+    price = models.DecimalField(max_digits=4, decimal_places=2)
     description = models.TextField()
     image = models.ImageField(upload_to='products/')
     
