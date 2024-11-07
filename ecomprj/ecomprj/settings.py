@@ -11,9 +11,11 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
 from pathlib import Path
+
 import os
 from decouple import config
 from environ import Env
+#import dj_database_url
 env=Env
 env.read_env()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -27,9 +29,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
-
-ALLOWED_HOSTS = ['umb.sneakerscenes.com', 'wwww.umb.sneakerscences.com','127.0.0.1','localhost','sneakescenes.com','www.sneakerscenes.com']
+DEBUG = config('DEBUG', default=False, cast=bool)
+ALLOWED_HOSTS = ['sneakerscenes.onrender.com', 'localhost','127.0.0.1']
 
 
 
@@ -56,6 +57,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -87,12 +89,19 @@ WSGI_APPLICATION = 'ecomprj.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
+#postgresql://sneakerscenes_user:5A157eoznsnH8GuWBL1nj65jLljPoIYU@dpg-csm6jta3esus73ds2850-a.oregon-postgres.render.com/sneakerscenes
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': config('DB_NAME'),
+        'USER': config('DB_USER'),
+        'PASSWORD': config('DB_PASSWORD'),
+        'HOST': config('DB_HOST'),
+        'PORT': config('DB_PORT'),
     }
 }
+
 
 
 # Password validation
@@ -132,7 +141,7 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATIC_ROOT=os.path.join(BASE_DIR, 'staticfiles')
-STATICFILES_DIRS=[os.path.join(BASE_DIR, 'static')]
+#STATICFILES_DIRS=[os.path.join(BASE_DIR, 'static')]
 MEDIA_URL='/media/'
 MEDIA_ROOT=os.path.join(BASE_DIR, 'media')
 # Default primary key field type
@@ -150,7 +159,7 @@ AUTH_USER_MODEL='userauths.User'
 
 LOGIN_URL='userauths:sign-in'
 
-CSRF_TRUSTED_ORIGINS = ['https://umb.sneakerscenes.com']
+CSRF_TRUSTED_ORIGINS = ['https://sneakerscenes.onrender.com']
 USE_X_FORWARDED_HOST = True
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
