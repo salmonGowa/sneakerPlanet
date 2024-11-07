@@ -1,0 +1,135 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/assets/css/main_style.css">
+    <title>Sneakers</title>
+    <script>
+        
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const message = urlParams.get('message');
+            if (message) {
+                alert(message);
+            }
+        };
+    </script>
+</head>
+<body  style="background-image: url({% static 'assets/img/bg.jpeg' %})">
+
+    <div id="main">
+
+       <div class="header">
+            <div class="header-nav">
+                <!-- Static navigation links -->
+                <div class="hbtn hbtn-two"><a href="https://www.instagram.com/scenesneaker/" target="_blank"><i class="fa-brands fa-instagram"></i></a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'userauths:sign-up' %}">Register</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'userauths:sign-out' %}">Logout</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:product-list' %}">Shop</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url "core:book-sneaker-cleaning" %}">Cleaning</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:contact' %}">Contact</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:cart' %}">Cart</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:checkout' %}">Checkout</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url "core:add-product" %}">Sell</a></div>
+            </div>
+        </div>
+        <div class="content">
+            <div class="allviews">
+                <div class="abt-basic">
+                    <div class="abt-photo">
+                  <img
+                    src="{% static 'assets/img/bg.jpeg' %}"
+                    alt="Logo"
+                    width="150px"
+                    height="195px"
+                  />
+                </div>
+                    <div class="abt-pts">
+                        <div class="abt-ptline">
+                            <div class="abt-pttitle">Name</div>
+                            Sneaker Scene
+                        </div>
+                        <div class="abt-ptline">
+                            <div class="abt-pttitle">Location</div>
+                            UMB
+                        </div>
+                        <div class="abt-ptline">
+                            <div class="abt-pttitle">Status</div>
+                            Open 8am-6pm
+                        </div>
+                    </div><!--abt-pts-->
+                </div><!--abt-basic-->
+
+                <!-- Cleaning Information Section -->
+                <div class="abt-bio">
+                    <div class="bio-graphy">
+                        <h2>Our Sneaker Cleaning Services</h2>
+                        <p>At Sneaker Scene, we provide professional cleaning services to help keep your favorite kicks looking fresh. Our cleaning team specializes in:</p>
+                        <ul>
+                            <li>Deep cleaning of all sneaker materials including leather, suede, and mesh.</li>
+                            <li>Stain and dirt removal for soles, uppers, and laces.</li>
+                            <li>Deodorizing treatments to keep your sneakers smelling fresh.</li>
+                            <li>Waterproofing and protection to maintain your sneakers' longevity.</li>
+                        </ul>
+                        <p>We take pride in using eco-friendly, non-toxic cleaning products that are safe for you and your sneakers. Drop off your shoes at our UMB location, and we’ll have them looking brand new in no time!</p>
+                        <p><strong>Service Hours:</strong> 9am - 5pm (Monday to Saturday)</p>
+
+                        <!-- Display success message if available -->
+                        <p style="color: green;"><strong>Cleaning ticket requested successfully.</strong></p>
+
+                        <!-- Ticket Creation Form -->
+                        <h3>Request a Cleaning Ticket</h3>
+                        
+                       <form id="cleaning-form" method="POST">
+                                {% csrf_token %}
+                                {{ form.as_p }}
+                                <button type="submit">Submit and Pay</button>
+                        </form>
+
+                    </div>
+                </div><!--abt-bio-->
+
+            </div>
+        </div>
+    
+    </div>
+
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const stripe = Stripe('{{ stripe_public_key }}');
+            const cleaningForm = document.getElementById('cleaning-form');
+
+            cleaningForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                // Submit form data via AJAX to create a Stripe Checkout session
+                fetch("{% url 'core:book-sneaker-cleaning' %}", {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'X-CSRFToken': '{{ csrf_token }}',
+                    },
+                    body: new URLSearchParams(new FormData(cleaningForm))
+                })
+                .then((response) => response.json())
+                .then((session) => {
+                    return stripe.redirectToCheckout({ sessionId: session.id });
+                })
+                .then((result) => {
+                    if (result.error) {
+                        alert(result.error.message);
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error:", error);
+                });
+            });
+        });
+    </script>
+    
+</body>
+</html>

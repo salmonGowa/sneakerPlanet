@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Sneakerscenes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="Free HTML Templates">
+    <meta name="description" content="Free HTML Templates">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'assets/css/main_style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    
+    <div id="main">
+        <div class="header">
+            {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{message.tags}}">
+            <strong>{{message}}</strong>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <script>
+            setTimeout(() => {
+                $(".alert").alert("close");
+            }, 2000);
+        </script>
+            <div class="header-nav">
+                <!-- Static navigation links -->
+                 <div class="hbtn hbtn-two"><a href="{% url 'core:index' %}" class="nav-item nav-link">Home</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'userauths:sign-up' %}" class="nav-item nav-link">Register</a></div>
+                {% if request.user.is_authenticated %}
+                <div class="hbtn hbtn-two"><a href="{% url 'userauths:sign-out' %}" class="nav-item nav-link">Logout</a></div>
+                {% else %}
+                <div class="hbtn hbtn-two"><a href="{% url 'userauths:sign-in' %}" class="nav-item nav-link">Login</a></div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="allviews">
+                <div class="abt-basic">
+                    <div class="abt-photo">
+                        <img src="{% static 'assets/img/bg.jpeg' %}" alt="Logo" width="150px" height="195px" />
+                    </div>
+                    <div class="abt-pts">
+                        <div class="abt-ptline">
+                            <div class="abt-pttitle">Name</div>
+                            Sneaker Scene
+                        </div>
+                        <div class="abt-ptline">
+                            <div class="abt-pttitle">Location</div>
+                            UMB
+                        </div>
+                        <div class="abt-ptline">
+                            <div class="abt-pttitle">Status</div>
+                            Open 8am-6pm
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cleaning Information Section -->
+                 <div class="abt-bio">
+                    <div class="bio-graphy">
+                        
+                       {% block content %}
+                       
+                       {% endblock content %}
+
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Start -->
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    
+   
+
+    <!-- Contact Javascript File -->
+    <script src="{% static 'assets/mail/jqBootstrapValidation.min.js' %}"></script>
+    <script src="{% static 'assets/mail/contact.js' %}"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'assets/js/main.js' %}"></script>
+    <script src="{% static 'assets/js/function.js' %}"></script>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+{% extends "partials/base.html" %} {% load static %} {% block content %}
+<div class="container mt-5">
+  {% if form.errors %}
+  <div class="alert-danger">
+    <strong>{{form.errors}}</strong>
+  </div>
+  {% endif %}
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          
+          <input
+            type="email"
+            class="form-control"
+            name="email"
+            placeholder="Email"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          
+          <input type="password"
+            class="form-control"
+            name="password"
+            required
+            placeholder="password"
+            
+          ></input>
+        </div>
+
+        <button type="submit" class="btn btn-primary">LOGIN</button>
+        <p>Dont have an account? <a href="{% url "userauths:sign-up" %}">Signup</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

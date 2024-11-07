@@ -1,0 +1,99 @@
+<!-- shop/templates/shop/shop.html -->
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'assets/css/main_style.css' %}">
+    <title>Shop - Sneakers</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body style="background-image: url({% static 'assets/img/bg.jpeg' %})">
+    <div id="main">
+        <div class="header">
+            <div class="header-nav">
+                <!-- Static navigation links -->
+                <div class="hbtn hbtn-two"><a href="https://www.instagram.com/scenesneaker/" target="_blank"><i class="fa-brands fa-instagram"></i></a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'userauths:sign-up' %}">Register</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'userauths:sign-out' %}">Logout</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:product-list' %}">Shop</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url "core:book-sneaker-cleaning" %}">Cleaning</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:contact' %}">Contact</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:cart' %}">Cart</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:checkout' %}">Checkout</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url "core:add-product" %}">Sell</a></div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="allviews">
+                <div class="abt-bio">
+                    <div class="bio-graphy">
+                        <h1>Shop Sneakers</h1>
+
+                        <!-- Predefined Products -->
+                        <div class="shop-items">
+                            {% for product in products %}
+                            <div class="shop-item">
+                                <h3>{{ product.title }}</h3>
+                                <img src="{{ product.image.url }}" alt="{{ product.title }}" style="width:150px;height:150px;">
+                                <p>Description: {{ product.description }}</p>
+                                <p>Price: ${{ product.price }}</p>
+                                <form class="add-to-cart-form" method="POST">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="item" value="{{ product.title }}" />
+                                    <input type="hidden" name="price" value="{{ product.price }}" />
+                                    
+                                    <input type="hidden" name="id" value="{{ product.id }}"/>
+                                    <button type="button" class="add-to-cart-btn">Add to Cart</button>
+                                    <input type="number" name="qty" value="0" class="form-control" style="display: none;">
+                                    
+                                </form>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Add New Product Form -->
+                        <!-- Add New Product Form -->
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to show image preview before upload
+        function showImagePreview(event) {
+            var image = document.getElementById('image_preview');
+            image.src = URL.createObjectURL(event.target.files[0]);
+            image.style.display = 'block'; // Show the preview
+        }
+
+        // Function to add product to cart using AJAX
+        $(document).off('click', '.add-to-cart-btn').on('click', '.add-to-cart-btn', function (e) {
+    e.preventDefault();  // Prevent default form submission
+
+    var form = $(this).closest('.add-to-cart-form');
+    var data = form.serialize();  // Serialize the form data
+
+    $.ajax({
+        url: '/add-to-cart/',  // Adjust to your actual cart route
+        method: 'POST',
+        data: data,
+        success: function (response) {
+            alert('Product added to cart!');
+            // Update the cart item count displayed on the page
+            $('.cart-items-count').text(response.total_items);
+        },
+        error: function (xhr, status, error) {
+            alert('Error adding product to cart: ' + error);
+        }
+    });
+});
+
+        
+    </script>
+</body>
+</html>

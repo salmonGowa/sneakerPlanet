@@ -1,0 +1,108 @@
+{% load static %}
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/assets/css/main_style.css">
+    <title>Sneakers</title>
+    
+</head>
+<body  style="background-image: url({% static 'assets/img/bg.jpeg' %})">
+
+    <div id="main">
+
+       <div class="header">
+            <div class="header-nav">
+                <!-- Static navigation links -->
+                <div class="hbtn hbtn-two"><a href="https://www.instagram.com/scenesneaker/" target="_blank"><i class="fa-brands fa-instagram"></i></a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'userauths:sign-up' %}">Register</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'userauths:sign-out' %}">Logout</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:product-list' %}">Shop</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url "core:book-sneaker-cleaning" %}">Cleaning</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:contact' %}">Contact</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:cart' %}">Cart</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:checkout' %}">Checkout</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url "core:add-product" %}">Sell</a></div>
+            </div>
+        </div>
+        <div class="content">
+            <div class="allviews">
+                <div class="abt-basic">
+                    <div class="abt-photo">
+                  <img
+                    src="{% static 'assets/img/bg.jpeg' %}"
+                    alt="Logo"
+                    width="150px"
+                    height="195px"
+                  />
+                </div>
+                    <div class="abt-pts">
+                        <div class="abt-ptline">
+                            <div class="abt-pttitle">Name</div>
+                            Sneaker Scene
+                        </div>
+                        <div class="abt-ptline">
+                            <div class="abt-pttitle">Location</div>
+                            UMB
+                        </div>
+                        <div class="abt-ptline">
+                            <div class="abt-pttitle">Status</div>
+                            Open 8am-6pm
+                        </div>
+                    </div><!--abt-pts-->
+                </div><!--abt-basic-->
+
+                <!-- Cleaning Information Section -->
+                <div class="abt-bio">
+                    <div class="bio-graphy">
+
+                        <div class="container-fluid pt-5">
+    <!-- Invoice Header -->
+    
+        <h2 class="section-title px-5">
+            <span class="px-2">Invoice</span>
+        </h2>
+
+
+
+        
+        <h4 class="font-weight-semi-bold mb-4">Payment Successful!</h4>
+        <p>Thank you for your order!</p>
+        
+        <p>Service: {{ service }}</p>
+        <p>Total Amount: {{ total_amount }} {{ currency }}</p>
+        <p>Invoice Number: {{ session_id }}</p>
+        <p>Date: {{ current_date }}</p>  
+    </div>
+    
+
+    
+        
+
+    <!-- Cart Summary -->
+    
+
+    <!-- Print and Download Buttons -->
+    
+        <button class="btn btn-primary" onclick="window.print();">Print Invoice</button>
+        
+    
+</div>
+                        
+
+                        
+                    </div>
+                </div><!--abt-bio-->
+
+            </div>
+        </div>
+    
+    </div>
+</body>
+</html>
+

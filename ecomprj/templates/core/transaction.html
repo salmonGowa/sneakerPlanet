@@ -1,0 +1,100 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/assets/css/main_style.css">
+    <title>Purchase History</title>
+    <script>
+        // Function to print the purchase history
+        function printPurchaseHistory() {
+            window.print();
+        }
+
+        // Show pop-up if purchase history is cleared
+        function showClearMessage() {
+            alert("Purchase history has been cleared successfully.");
+        }
+    </script>
+</head>
+<body style="background-image: url({% static 'assets/img/bg.jpeg' %})">
+    <div id="main">
+        <div class="header">
+            <div class="header-nav">
+                <!-- Static navigation links -->
+                <div class="hbtn hbtn-two">
+                    <a href="https://www.instagram.com/scenesneaker/" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+                <div class="hbtn hbtn-two"><a href="{% url 'userauths:sign-up' %}">Register</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'userauths:sign-out' %}">Logout</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:product-list' %}">Shop</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url "core:book-sneaker-cleaning" %}">Cleaning</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:contact' %}">Contact</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:cart' %}">Cart</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url 'core:checkout' %}">Checkout</a></div>
+                <div class="hbtn hbtn-two"><a href="{% url "core:add-product" %}">Sell</a></div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="allviews">
+                <div class="abt-bio">
+                    <div class="bio-graphy">
+
+                        <!-- Display Purchase History -->
+                        <h2>Your Purchase History</h2>
+                        <h3>Purchase #1</h3>
+                        <ul>
+                            <li>Item Name - Price USD</li>
+                            <li>Item Name - Price USD</li>
+                        </ul>
+
+                        <h3>Purchase #2</h3>
+                        <ul>
+                            <li>Item Name - Price USD</li>
+                        </ul>
+
+                        <!-- Display Cleaning Tickets -->
+                        <h1>Cleaning History</h1>
+                        <table>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Shoe Type</th>
+                                <th>Service</th>
+                                <th>Drop-off Date</th>
+                                <th>Request Date</th>
+                            </tr>
+                            {% for transaction in transactions %}
+                            <tr>
+                                <td>{{ transaction.name }}</td>
+                                <td>{{ transaction.email }}</td>
+                                <td>{{ transaction.shoe_type }}</td>
+                                <td>{{ transaction.service }}</td>
+                                <td>{{ transaction.drop_off_date }}</td>
+                                <td>{{ transaction.created_at }}</td>
+                            </tr>
+                            {% endfor %}
+                        </table>
+
+                        <!-- Clear and Print buttons -->
+                        <form method="post" action="">
+                            {% csrf_token %}
+                            <button class="button-style" type="submit" name="clear_history" onclick="showClearMessage()">Clear Purchase History</button>
+                        </form>
+                        
+                        <form>
+                            <button class="button-style" type="button" onclick="printPurchaseHistory()">Print Purchase History</button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

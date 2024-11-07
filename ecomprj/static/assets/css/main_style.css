@@ -1,0 +1,1474 @@
+:root {
+    
+/** [HERON] CSS STYLING
+    With the use of CSS variables, you don't need to scroll through the whole code to edit the appearance of the page; you can do so in this single block!
+
+    
+****************************************** GLOBAL APPEARANCE OPTIONS **/
+    --mainfont: nunito;
+    --scrollbar: #edc291;
+    --text-highlight: #edc291;
+    
+    --BGcolour: #eaeaea; /** only shows up if no bg img below **/
+    --BGimageURL: url("../img/bg.jpeg");
+    
+    --BGwallpaper: cover; 
+    /**  auto = repeated bg
+         cover = stretched as a wallpaper **/
+
+
+/******************************************************* THE BASICS **/
+    
+    /** tooltips = the small pop-up next to your mouse
+        when you hover over links **/
+    --tooltipBG: 0,0,0; /** RGB colour values **/
+    --tooltipColour: #ffffff;
+    
+    
+/******************************************************* MAIN CONTENT **/
+    --windowBG: #eaeaea; /** grey area **/
+    --contentBG: #ffffff;
+    --txtcolour: #444444; /** default font colour **/
+    --translucent-border: 255,255,255; /** RGB values **/
+    
+    /** navigation buttons --  **/
+    --nav-colour: #aaaaaa; /** default text colour **/
+    
+    /** colour when hovered **/
+    --nav-hover-BG: #e6e6e6;
+    --nav-hover-colour: #333333;
+    
+    /** colour when panel is active (panel is showing) **/
+    --nav-active-BG: #f0e3ad; 
+    --nav-active-colour: #c27d3c;
+
+
+/********************************************************* INTRO PAGE **/
+    /** left photo **/ 
+    --abt-photoURL: url("../img/bg.jpeg");
+ 
+    /** basic info intro (below photo) **/
+    --abt-label: #edc291; /** "name", "location", etc **/
+    
+    /** biography **/
+    --abt-header: #abcadb; /** 1st letter and h2 blocks **/
+    --abt-bold: #6a7d99; /** bolded text **/
+    --abt-italic: #aaaaaa; /** italic text **/
+    --abt-link-BG: #f1f1f1; /** links **/
+    --abt-link-txt: #444444;
+    --abt-blockquote-BG: #f1f1f1;
+    --abt-blockquote-border: #dddddd;
+    --abt-blockquote-quotationmarks: #cacaca; /** quotation mark icon **/
+    
+
+/********************************************************** TAGS LIST **/
+
+    /** tag block categories
+        There are three colour ways that are alternated. **/
+    --tag-category-A-BG: #66a9ba;
+    --tag-category-A-txt: #ffffff;
+    
+    --tag-category-B-BG: #d9ab5b;
+    --tag-category-B-txt: #ffffff;
+    
+    --tag-category-C-BG: #f0e3ad;
+    --tag-category-C-txt: #9c6527;
+
+    /** tag link buttons **/
+    --tag-link-BG: #f6f6f6;
+    --tag-link-txt: #444444;
+    --tag-link-border: #dadada;
+    --tag-link-BG-hovered: #f8f8f8; /** when hovered **/
+    --tag-link-txt-hovered: #000000;
+
+
+/*********************************************************** BLOGROLL **/
+    /** left photo **/
+    --fol-photoURL: url("https://images.unsplash.com/photo-1608914970686-59282a504703?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80");
+    
+    /** visit blog icon link **/
+    --fol-visit-icon-BG: #eaeaea;
+    --fol-visit-icon: #aaaaaa;
+    
+    /** follow blog icon link **/
+    --fol-follow-icon-BG: #66a9ba;
+    --fol-follow-icon: #ffffff;
+    
+    --fol-info-username: #444444;
+    --fol-info-blogtitle: #aaaaaa;
+    
+
+/*********************************************************** CONTACT **/
+    /** the small QNA before each question **/
+    --qna-label-BG: #f0e3ad;
+    --qna-label-txt: #9c6527;
+    
+    /** active qna question bg & text **/
+    --qna-active-qn-BG: #f0e3ad;
+    --qna-active-qn-txt: #9c6527;
+}
+
+/** ======================================================== THE BASICS **/
+
+body {
+    background-color: var(--BGcolour);
+    background-image: var(--BGimageURL);
+    background-size: var(--BGwallpaper);
+    background-attachment: fixed;
+    font-family: var(--mainfont),sans-serif;
+}
+
+a { text-decoration: none; }
+p:first-child { margin-top: 0; }
+p:last-child { margin-bottom: 0; }
+
+/** tool tips **/
+
+#s-m-t-tooltip {
+    z-index: 1000000000000000000000000000000000000;
+    max-width: 300px;
+    letter-spacing: 1px;
+    font-family: nunito;
+    font-size: 10px;
+    padding: 4px 8px;
+    margin: 20px 0 0 10px;
+    border-radius: 7px;
+    background-color: rgba(var(--tooltipBG),0.8);
+    color: var(--tooltipColour);
+}
+
+/** scrollbar **/
+
+::-webkit-scrollbar { width: 14px; }
+::-webkit-scrollbar-track-piece { 
+    background-color: var(--contentBG);
+}  
+
+::-webkit-scrollbar-thumb:vertical {
+    width: 6px;
+    border: 4px solid var(--contentBG);
+    background: var(--scrollbar);
+    border-radius: 100px;
+}
+
+
+/** text selection **/
+
+::selection {
+    color: #ffffff;
+    background-color: var(--text-highlight);
+}
+
+::-moz-selection {
+    color: #ffffff;
+    background-color: var(--text-highlight);
+}
+
+::-webkit-selection {
+    color: #ffffff;
+    background-color: var(--text-highlight);
+}
+
+/** tumblr controls **/
+iframe#tumblr_controls, .iframe-controls--desktop {
+    position: fixed!important;
+    top: 8px!important;
+    right: 8px!important;
+    transform: scale(0.8);
+    -webkit-transform-origin: top right;
+    -ms-transform-origin: top right;
+    transform-origin: top right;
+    z-index: 1500!important;
+}
+
+/** ============================================== MAIN CONTENT WINDOW **/
+
+.maincon {
+    width: 100%;
+    height: 100%;
+}
+
+#main {
+    padding: 30px;
+    width: 540px;
+    background: #888;
+    position: fixed;
+    top: 50%;
+    -ms-transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    right: calc(50% - 300px); /** half of the width **/
+    
+    background-color: rgba(var(--translucent-border),0.3);
+    backdrop-filter: blur(2px);
+    border: 1px solid rgba(var(--translucent-border),0.6);
+}
+
+
+/** ========================================= HEADER / NAVIGATION BAR **/
+.header {
+    width: 100%;
+    max-width: 540px;
+    height: 60px;
+    background-color: var(--contentBG);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.header-left {
+    background-color: var(--header-iconBG);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-left-cov {
+    background-color: var(--contentBG);
+    width: 50px;
+    height: 50px;
+    margin: -5px 0;
+    border-radius: 100px;
+}
+
+.header-icon {
+    font-size: 20px;
+    color: var(--header-icon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-icon:before {
+    content: var(--header-icon-code);
+    font-family: 'cappuccicons';
+}
+
+.header-nav {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+/** Navigation buttons */
+.hbtn {
+    font-size: 12px;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 4px;
+    transition: 0.6s;
+    color: var(--nav-colour);
+}
+
+.hbtn:hover {
+    color: var(--nav-hover-colour);
+    background-color: var(--nav-hover-BG);
+}
+
+.hbtn-active {
+    color: var(--nav-active-colour);
+    background-color: var(--nav-active-BG);
+}
+
+.hbtn-active:hover {
+    color: var(--nav-active-colour);
+    background-color: var(--nav-active-BG);
+}
+
+.hpfp {
+    margin-left: auto;
+    border-radius: 6px;
+}
+
+/** ===================================================== CAROUSEL PANELS **/
+
+.content {
+    border: 20px solid var(--windowBG);
+    background-color: var(--windowBG);
+    height: 300px;
+    overflow: hidden;
+}
+
+.allviews {
+    transition: 0.6s ease-in-out;
+    width: 2000px;
+    overflow-y: auto;
+    overflow: hidden;
+}
+
+.view {
+    float: left;
+    width: 500px;
+    height: 300px;
+    overflow: hidden;
+}
+
+/** ============================================================== ABOUT **/
+
+.abt-layout {height: 300px;}
+
+.abt-basic {
+    width: 150px;
+    height: 100%;
+    float: left;
+    margin-right: 20px;
+}
+
+.abt-photo {
+    background-image: var(--abt-photoURL);
+    background-size: cover;
+    background-position: center;
+    width: 150px;
+    height: 220px;
+    border-radius: 10px 10px 0 0;
+    display: block;
+}
+
+.abt-pts {
+    background-color: var(--contentBG);
+    border-radius: 0 0 10px 10px;
+}
+
+.abt-ptline {
+    padding: 5px 10px;
+    text-align: right;
+    font-size: 12px;
+    border-bottom: 1px solid var(--windowBG);
+    color: var(--txtcolour);
+}
+
+.abt-pttitle {
+    position: relative;
+    height: 0;
+    text-align: left;
+    line-height: 17px;
+    font-family: nunito;
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 1000;
+    color: var(--abt-label);
+}
+
+.abt-bio {
+    width: 300px;
+    height: 260px;
+    overflow: hidden;
+    padding: 20px 10px 20px 20px;
+    background-color: var(--contentBG);
+    border-radius: 10px;
+}
+
+.bio-graphy {
+    font-size: 12px;
+    line-height: 20px;
+    height: 260px;
+    overflow-y: auto;
+    padding-right: 10px;
+    text-align: justify;
+    color: var(--txtcolour);
+}
+
+.bio-graphy:first-letter {
+    font-size: 40px;
+    float: left;
+    font-family: fredoka one;
+    color: var(--abt-header);
+    margin: 10px 6px 0 0;
+    text-transform: uppercase;
+}
+
+.bio-graphy blockquote {
+    background-color: var(--abt-blockquote-BG);
+    border: 1px solid var(--abt-blockquote-border);
+    border-radius: 10px;
+    margin: 0;
+    font-size: 10px;
+    line-height: 18px;
+    padding: 10px 15px;
+}
+
+.bio-graphy blockquote:before {
+    content: "\ec2b";
+    font-family: "cappuccicons";
+    width: 0;
+    height: 0;
+    position: relative;
+    color: var(--abt-blockquote-quotationmarks);
+    margin: 0 8px 0 0;
+    font-size: 10px;
+}
+
+.bio-graphy blockquote a { 
+    padding: 0;
+    background: transparent;
+}
+
+.bio-graphy b,strong, .qna-block b,strong {
+    color: var(--abt-bold);
+}
+
+.bio-graphy a, .qna-block a {
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 1000;
+    padding: 3px 5px;
+    border-radius: 4px;
+    margin: 0 2px 0 2px;
+    font-size: x-small;
+    color: var(--abt-link-txt);
+    background-color: var(--abt-link-BG);
+}
+
+.bio-graphy i,em, .qna-block i,em {
+    color: var(--abt-italic);
+    font-style: normal;
+}
+
+.bio-graphy h2 {
+    font-size: 14px;
+    font-family: fredoka one;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--abt-header);
+    margin: 20px 0 -5px 0;
+}
+
+ul {
+    margin-left: -10px;
+    list-style-type: square;
+}
+
+ol {margin-left: -10px;}
+li { margin-bottom: 5px; }
+   
+/** =========================================================== SHOPPING **/
+.nav-functions{
+    display: flex;
+    align-items: center;
+    margin-top: -.5vw;
+}
+
+.add-sneaker{
+    border: none;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: .4vw .8vw;
+    background-color: rgb(146, 146, 146);
+    border-radius: 5px;
+    color: #444444;
+    margin: .2vw;
+    font-size: x-small;
+    cursor: pointer;
+}
+
+.view-transactions{
+    border: none;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: .4vw .8vw;
+    margin: .2vw;
+    background-color: rgb(146, 146, 146);
+    border-radius: 5px;
+    color: #444444;
+    cursor: pointer;
+}
+
+.view-transactions:hover{
+    background-color: rgb(112, 111, 111);
+}
+
+
+.add-cart{
+    border: none;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: .5vw 1vw;
+    background-color: rgb(146, 146, 146);
+    border-radius: 5px;
+    color: #444444;
+    cursor: pointer;
+}
+
+
+.add-sneaker:hover{
+    background-color: rgb(117, 116, 116);
+}
+
+.cart {
+    border-radius: 10px; /* Rounded corners */
+    display: flex; /* Use flexbox for centering the icon */
+    cursor: pointer;
+    margin-top: .5vw;
+    margin-left: .5vw;
+}
+
+.cart-counter {
+    background-color: red; /* White background for the counter */
+    color: white; /* Red text color */
+    border-radius: 50%; /* Circular shape */
+    padding: .25vw; /* Some padding for a better look */
+    font-weight: bolder; /* Make the font bold */
+    width: .95vw;
+    height: .95vw;
+    font-size: smaller;
+    text-align: center;
+}
+
+.cart-icon {
+    width: 30px; /* Set the size of the cart icon */
+    height: 30px; /* Maintain aspect ratio */
+}
+
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0, 0, 0, 0.5); /* Black w/ opacity */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more or less, depending on screen size */
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+button {
+    margin-top: 10px;
+}
+
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more or less, depending on screen size */
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+/* Container for all sneakers */
+.sneakers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:flex-start;
+    margin: 2px;
+    height: 100%; /* Set a fixed height for the container */
+    overflow-y: auto; /* Enable vertical scrolling */
+    padding: 2px; /* Optional: Add padding inside the container */
+}
+
+/* Individual sneaker card styling */
+.sneaker {
+    background-color: transparent; /* Clear background for a clean look */
+    color: #a37032; /* Darker text color for contrast */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    margin: 5px; /* Space between sneakers */
+    padding: 5px; /* Padding inside the sneaker card */
+    text-align: center;
+    display: flex; /* Use flexbox for internal layout */
+    flex-direction: column; /* Stack elements vertically */
+    width: 28%;
+    height: 35vh;
+}
+
+/* Sneaker image styling */
+.sneaker img {
+    width: 100%; /* Full width */
+    height: 10vh; /* Maintain aspect ratio */
+    border-radius: 8px; /* Rounded corners for images */
+    margin-bottom: 8px; /* Space below the image */
+}
+
+/* Sneaker hover effect */
+.sneaker:hover {
+    transform: translateY(-3px); /* Lift effect on hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15); /* Enhanced shadow on hover */
+}
+
+/* Sneaker title styling */
+.sneaker .sneaker-title {
+    color: #815117; /* Darker title color */
+    font-size: .8em; /* Smaller font size for title */
+    margin: 2px; /* Consistent margin */
+    font-weight: bolder
+}
+
+/* Sneaker price styling */
+.sneaker .sneaker-price {
+    color: rgb(113, 169, 204); /* Light blue price color */
+    font-size: 1em; /* Smaller font size for price */
+    margin: 2px; /* Consistent margin */
+}
+
+/* Description styling */
+.sneaker .sneaker-description {
+    font-size: 0.85em; /* Even smaller description text */
+    color: rgba(128, 128, 128, 0.7); /* Dark grey color for description */
+    margin: 2px; /* Consistent margin */
+}
+
+#add-cart{
+    color: white;
+    margin: .1vw;
+}
+
+#add-cart:hover{
+    background-color: rgb(117, 116, 116);
+}
+
+.button-container {
+    display: flex;
+    justify-content: space-between; /* Space between buttons */
+    margin-top: 5px; /* Add some space above the buttons */
+}
+
+.delete-btn {
+    background-color: rgb(221, 143, 143); /* Red background for delete button */
+    color: white; /* White text */
+    border: none; /* No border */
+    padding: 8px 12px; /* Add padding */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+}
+
+.delete-btn:hover {
+    background-color: rgb(218, 117, 117); /* Darker red on hover */
+}
+
+.update-btn {
+    background-color: #abcadb; /* Background color for update button */
+    color: black; /* Black text */
+    border: none; /* No border */
+    padding: 8px 12px; /* Add padding */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+}
+
+.update-btn:hover {
+    background-color: #9cb5c0; /* Slightly darker on hover */
+}
+
+
+/* Modal styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0, 0, 0, 0.5); /* Black w/ opacity */
+}
+
+/* Modal content */
+.modal-content {
+    background-color: #f0e3ad; /* Light background for the modal */
+    margin: 5% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #a37032; /* Border for the modal */
+    border-radius: 10px;
+    width: 300px; /* Could be more or less depending on screen size */
+}
+
+/* Close button */
+.close {
+    color: #a37032; /* Color of the close button */
+    float: right; /* Position it at the right */
+    font-size: 28px; /* Size of the close button */
+    font-weight: bold; /* Bold font */
+}
+
+.close:hover,
+.close:focus {
+    color: #b2cede; /* Change color on hover */
+    text-decoration: none; /* Remove underline */
+    cursor: pointer; /* Pointer cursor on hover */
+}
+
+/* Form styles */
+form {
+    display: flex;
+    flex-direction: column; /* Stack labels and inputs vertically */
+}
+
+label {
+    margin: 5px 0; /* Space around labels */
+}
+
+input[type="text"],
+input[type="number"] {
+    margin-bottom: 10px; /* Space below inputs */
+    padding: 10px; /* Padding inside inputs */
+    border: 1px solid #a37032; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+}
+
+input[type="submit"] {
+    background-color: #a37032; /* Button color */
+    color: white; /* Text color */
+    border: none; /* No border */
+    padding: 10px; /* Padding inside button */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor */
+}
+
+input[type="submit"]:hover {
+    background-color: #b2cede; /* Change button color on hover */
+}
+
+
+
+.contact-form-container {
+    width: 150px;
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    float: left;
+    margin-right: 10px;
+}
+
+.contact-form {
+    width: 95%; /* Ensure it fits the container */
+    height: 95%; /* Ensure it fits the container */
+    background-color: rgba(240, 227, 173, 0.9); /* Slightly transparent for a modern look */
+    padding: 5px; /* Reduced padding */
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Space out elements */
+}
+
+.contact-form label {
+    color: #a37032; /* Label color */
+    font-weight: bold;
+    font-size: 12px; /* Reduced font size */
+    margin-bottom: 3px; /* Reduced margin */
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 90%;
+    padding: 3px 5px; /* Reduced padding */
+    margin-bottom: 8px; /* Reduced margin */
+    border: 1px solid #a37032; /* Border color */
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #333;
+    font-size: 12px; /* Reduced font size */
+}
+
+.contact-form button {
+    background-color: #a37032; /* Button background */
+    color: #f0e3ad; /* Button text color */
+    padding: 5px; /* Reduced padding */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    font-size: 12px; /* Reduced font size */
+}
+
+.contact-form button:hover {
+    background-color: #b2cede; /* Hover background */
+    color: #333; /* Hover text color */
+}
+
+
+.tag-photo {
+    background-image: var(--tag-photoURL);
+}
+
+.tag-con {
+    width: 340px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.tag-con::-webkit-scrollbar-track-piece{background-color: var(--windowBG);}
+.tag-con::-webkit-scrollbar-thumb:vertical{border: 4px solid var(--windowBG);}
+
+.tag-block {
+    /* display: inline-block; */
+    float: left;
+    margin: 0 0 10px 10px;
+    width: 150px;
+    font-size: 10px;
+    border-radius: 10px;
+}
+
+.tag-category {
+    padding: 6px 8px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 1000;
+    position: sticky;
+    top: 0;
+}
+
+.tag-block:nth-child(3n+0) .tag-category {
+    background-color: var(--tag-category-A-BG);
+    color: var(--tag-category-A-txt);
+}
+
+.tag-block:nth-child(3n+1) .tag-category {
+    background-color: var(--tag-category-B-BG);
+    color: var(--tag-category-B-txt);
+}
+
+.tag-block:nth-child(3n+2) .tag-category {
+    background-color: var(--tag-category-C-BG);
+    color: var(--tag-category-C-txt);
+}
+
+.tag-btn {
+    margin-top: 2px;
+    padding: 2px 6px;
+    transition: 0.3s ease-in-out;
+    border-left: 4px solid var(--tag-link-border);
+    background-color: var(--tag-link-BG);
+    color: var(--tag-link-txt);
+}
+
+.tag-btn:hover {
+    background-color: var(--tag-link-BG-hovered);
+    color: var(--tag-link-txt-hovered);
+}
+
+.tag-block:nth-child(3n+0) .tag-btn:hover {
+    border-left: 4px solid var(--tag-category-A-BG);
+}
+
+.tag-block:nth-child(3n+1) .tag-btn:hover {
+    border-left: 4px solid var(--tag-category-B-BG);
+}
+
+.tag-block:nth-child(3n+2) .tag-btn:hover {
+    border-left: 4px solid var(--tag-category-C-BG);
+}
+
+.market-place-top-functions{
+    display: flex;
+    justify-content: space-between;
+}
+
+.fol-photo {
+    background-image: var(--fol-photoURL);
+    margin-right: 20px;
+}
+
+.fol-content::-webkit-scrollbar-track-piece { 
+    background-color: var(--windowBG);
+}
+
+.fol-content::-webkit-scrollbar-thumb:vertical { 
+    border: 4px solid var(--windowBG);
+}
+
+.fol-content {
+    padding-right: 10px;
+    float: left;
+    width: 320px;
+    max-height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.fol-block {
+    border-radius: 10px;
+    padding: 15px 0 15px 15px;
+    height: 40px;
+    background-color: var(--contentBG);
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.fol-block:last-child { margin-bottom: 0; }
+
+.fol-actions {
+    width: 80px;
+    float: left;
+    margin: 8px 0;
+}
+
+.fol-acticon {
+    float: left;
+    width: 25px;
+    height: 25px;
+    text-align: center;
+    line-height: 28px;
+    border-radius: 7px;
+    margin-right: 10px;
+    font-size: 10px;
+}
+
+.acticon1 { 
+    background-color: var(--fol-visit-icon-BG);
+    color: var(--fol-visit-icon);
+}
+
+.acticon2 {
+    background-color: var(--fol-follow-icon-BG);
+    color: var(--fol-follow-icon);
+}
+
+.fol-pfp {
+    border-radius: 10px;
+    float: left;
+    margin-right: 15px;
+}
+
+.fol-info {
+    width: 140px;
+    float: left;
+    position: relative;
+    top: 50%;
+    -ms-transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    margin-right: 10px;
+}
+
+.fol-info-un {
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    color: var(--fol-info-username);
+}
+
+.fol-info-ti {
+    font-size: 7px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    font-weight: 1000;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    padding-bottom: 4px;
+    color: var(--fol-info-blogtitle);
+}
+
+/** ============================================================ CONTACT **/
+
+.qna-content {
+    float: left;
+    width: 310px;
+    height: 300px;
+    overflow-y: auto;
+    padding-right: 20px;
+    font-size: 12px;
+}
+
+.qna-content::-webkit-scrollbar-track-piece { 
+    background-color: var(--windowBG); 
+}  
+
+.qna-content::-webkit-scrollbar-thumb:vertical { 
+    border: 4px solid var(--windowBG); 
+}
+
+.qna-block {
+    margin-bottom: 10px;
+}
+
+.qna-block:last-child { margin-bottom: 0; }
+
+.qna-qn {
+    line-height: 25px;
+    font-size: 13px;
+    background-color: var(--contentBG);
+    border-radius: 10px;
+    padding: 10px 10px;
+    width: 280px;
+    cursor: pointer;
+    transition: 0.6s ease-in-out;
+}
+
+.qna-qn:before {
+    content: "QNA";
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 1000;
+    padding: 3px 5px;
+    margin: 0 8px 0 0;
+    border-radius: 6px;
+    background-color: var(--qna-label-BG);
+    color: var(--qna-label-txt);
+}
+
+.qna-ans {
+    line-height: 18px;
+    background-color: var(--contentBG);
+    padding: 10px 15px;
+    width: 270px;
+    border-radius: 0 0 10px 10px;
+    font-size: 11px;
+    display: none;
+}
+
+.qna-qn-active {
+    border-radius: 10px 10px 0 0;
+    background-color: var(--qna-active-qn-BG);
+    color: var(--qna-active-qn-txt);
+}
+
+.qna-notice {
+    margin-bottom: 20px;
+    background-color: var(--contentBG);
+    padding: 20px;
+    width: 260px;
+    border-radius: 10px;
+    line-height: 18px;
+}
+
+.qna-notice-title {
+    font-size: 14px;
+    font-family: fredoka one;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--abt-header);
+    margin: 0 0 10px 0;
+}
+
+/* Transaction Modal */
+#transactionsModal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000; /* Ensure it is on top of other elements */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0, 0, 0, 0.5); /* Dark background with opacity */
+    padding-top: 50px;
+}
+
+/* Modal Content */
+#transactionsModal .modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%; /* Adjust the width as needed */
+    max-width: 800px; /* Limit the max width */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Modal Header */
+#transactionsModal .modal-content h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Close Button */
+#transactionsModal .close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#transactionsModal .close-button:hover,
+#transactionsModal .close-button:focus {
+    color: #000;
+    text-decoration: none;
+}
+
+/* Transactions Table */
+#transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+#transactions-table th,
+#transactions-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+#transactions-table th {
+    background-color: #f0e3ad; /* Use theme color */
+    color: #333;
+}
+
+#transactions-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Styling for Cart Modal */
+#cartModal.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+#cartModal .modal-content {
+    position: relative;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    width: 80%;
+}
+
+#cartModal .close {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #a37032;
+    cursor: pointer;
+}
+
+#cartModal h2 {
+    font-size: 24px;
+    color: #a37032;
+    margin-bottom: 20px;
+}
+
+#cartModal table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#cartModal th, #cartModal td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+#cartModal th {
+    background-color: #a37032;
+    color: white;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+#cartModal td {
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+#cartModal .remove-button {
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#cartModal .order-button {
+    background-color: #5cb85c;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#cartModal .remove-button:hover, 
+#cartModal .order-button:hover {
+    opacity: 0.9;
+}
+
+
+
+
+
+/* Styling the form container */
+form {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Label styles */
+form label {
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: block;
+    color: #333;
+}
+
+/* Input fields */
+form input[type="text"],
+form input[type="email"],
+form input[type="date"],
+form select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0 10px; /* Reduced the bottom margin from 20px to 10px */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    background-color: #fff;
+    color: #333;
+    box-sizing: border-box;
+}
+
+
+/* Input focus state */
+form input:focus,
+form select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Button styles */
+form button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    text-align: center;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+form button:hover {
+    background-color: #0056b3;
+}
+
+/* Form section headings */
+form h3 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+}
+
+/* Paragraph under form section */
+form p {
+    color: #555;
+}
+
+
+
+
+/* Dropdown container */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown button */
+.dropbtn {
+    background-color: #f2f2f2;
+    color: #333;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Dropdown content (hidden by default) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+/* Links inside the dropdown */
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+/* Change color of dropdown links on hover */
+.dropdown-content a:hover {
+    background-color: #ddd;
+}
+
+/* Show the dropdown menu on hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Change the background color of the dropdown button when clicked */
+.dropdown:hover .dropbtn {
+    background-color: #ddd;
+}
+
+
+/* Adjust spacing and responsiveness */
+form {
+    width: 90%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Ensuring form elements align properly on smaller screens */
+@media (max-width: 768px) {
+    form input[type="text"],
+    form input[type="email"],
+    form input[type="date"],
+    form select,
+    form button {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+        padding: 10px;
+    }
+
+    .header-left {
+        width: 50px;
+        height: 50px;
+    }
+
+    .header-left-cov {
+        width: 40px;
+        height: 40px;
+        margin: 0;
+    }
+
+    .header-nav {
+        flex-direction: row;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .hbtn {
+        font-size: 10px;
+        padding: 4px 5px;
+    }
+
+    .hpfp {
+        margin: 5px 0;
+    }
+
+}
+@media (max-width: 480px) {
+    .header {
+        padding: 8px 5px;
+    }
+
+    .header-left {
+        width: 40px;
+        height: 40px;
+    }
+
+    .header-left-cov {
+        width: 35px;
+        height: 35px;
+    }
+
+    .header-icon {
+        font-size: 16px;
+    }
+
+    .header-nav {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .hbtn {
+        font-size: 9px;
+        padding: 3px 4px;
+    }
+
+    .hpfp {
+        margin-top: 5px;
+    }
+}
